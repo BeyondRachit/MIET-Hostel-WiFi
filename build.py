@@ -173,7 +173,7 @@ def main():
         out = Path(args.out).resolve()
     elif args.release:
         releases.mkdir(exist_ok=True)
-        out = releases / "HostelWiFi-v1.0.0.apk"
+        out = releases / "HostelWiFi-v1.1.0.apk"
     else:
         out = work / "HostelWiFi-v1.0.0.apk"
 

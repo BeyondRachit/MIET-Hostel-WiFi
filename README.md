@@ -4,7 +4,7 @@
 
 A root-free Android app for **MIET hostel Wi-Fi**. Sign in with your own roll number and password, optionally save that login encrypted with Android Keystore, and let the app sign in again after a restart or when Wi-Fi returns.
 
-[**Download v1.0.0 APK**](releases/HostelWiFi-v1.0.0.apk) · [SHA-256](releases/SHA256SUMS) · [Full source](app/) · [Build guide](docs/BUILD.md) · [MIT license](LICENSE)
+[**Download v1.1.0 APK**](releases/HostelWiFi-v1.1.0.apk) · [SHA-256](releases/SHA256SUMS) · [Full source](app/) · [Build guide](docs/BUILD.md) · [MIT license](LICENSE)
 
 | Home | History |
 | --- | --- |
@@ -23,6 +23,18 @@ Install the signed APK on a personal Android phone or tablet (Android 9 / API 28
 - Local **History** tab with the latest 96 connection events and a clear button.
 - Ongoing notification for Wi-Fi/shutdown monitoring and a **Switch Wi-Fi** shortcut.
 - No root, Magisk, privileged commands or custom ROM required.
+- Battery-friendly background: no always-on service by default, adaptive glass UI in light and dark mode, ripple feedback, cached icons, and faster network probes.
+
+## Works on which phones and networks?
+
+The app runs on **any Android 9+ (API 28+) phone or tablet** — phones, tablets, different screen sizes and light/dark themes. The sign-in flow itself is written for the **MIET hostel gateway** (`192.168.176.1:8090`, hostel subnet `192.168.176.0–192.168.191.255`, MIET's XML portal and roll-number format). It will not sign in to a different college or generic captive portal without adapting those gateway constants in `app/Main.java`.
+
+## Battery and background behaviour
+
+- **No permanent background service by default.** The optional "Sign out before shutdown" monitor is off on fresh installs; turning it on keeps a silent notification active so the Android power menu can release your session.
+- While **Auto sign-in** and **When Wi-Fi returns** are on, Android runs one lightweight JobScheduler check about every **15 minutes** (batched by the OS with other apps) and an immediate check when you open the app.
+- While the app is open, a temporary Android network callback reacts instantly to Wi-Fi drop and return; it is unregistered when you leave the app.
+- Turning off Auto sign-in or When Wi-Fi returns cancels scheduled jobs. No wake locks, no polling loop, no constant CPU or GPS use.
 
 ## Using your account on a laptop
 
@@ -65,7 +77,7 @@ MIET uses unencrypted HTTP. Subnet and page fingerprint checks cannot authentica
 
 ## Compatibility
 
-- Package `local.miet.wifi` · version `1.0.0` (version code `1`).
+- Package `local.miet.wifi` · version `1.1.0` (version code `2`). Previous signed `1.0.0` APK is kept in `releases/` for reference.
 - Android 9+ (API 28 minimum, API 34 target); phones and tablets. Verified on Android 16 tablets.
 - The login path targets the MIET hostel gateway `http://192.168.176.1:8090/` and hostel subnet `192.168.176.0–192.168.191.255`.
 - Android background restrictions can affect recovery. Windows and iOS do not run this APK natively.
@@ -86,7 +98,7 @@ MIET-Hostel-WiFi/
 │   ├── BUILD.md                build, signing and update instructions
 │   └── screenshots/
 ├── releases/
-│   ├── HostelWiFi-v1.0.0.apk   signed release APK
+│   ├── HostelWiFi-v1.1.0.apk   signed release APK (v1.0.0 kept for reference)
 │   └── SHA256SUMS
 ├── tests/test_app.py           structural and integrity checks
 └── .github/workflows/build.yml CI build from source

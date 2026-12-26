@@ -19,7 +19,7 @@ Optional parameters: `-JavaHome`, `-AndroidSdk`, `-Platform android-34`, `-Build
 ## Cross-platform (Python)
 
 ```sh
-python3 build.py                 # build/HostelWiFi-v1.0.0.apk with an ephemeral local key
+python3 build.py                 # build/HostelWiFi-v1.1.0.apk with an ephemeral local key
 python3 build.py --release        # releases/HostelWiFi-v1.0.0.apk + refresh releases/SHA256SUMS
 python3 build.py --keystore my.jks --alias myalias --storepass mypassword --release
 ```
@@ -30,7 +30,7 @@ python3 build.py --keystore my.jks --alias myalias --storepass mypassword --rele
 
 If no keystore is supplied, the build generates one under `build/` (ignored by Git). **Android requires the same signing key to install an update over an existing version.** Back up your keystore and passwords privately; never commit a `.jks` file.
 
-The published `releases/HostelWiFi-v1.0.0.apk` is signed with the maintainer's key. A build made with a freshly generated key has a different signature, so uninstall the previously installed version before installing it. Building with the same key reproduces the exact published APK bytes (`521461477435bcc4ae99ef5761bddc0f2deac3cb5351a4c6f84558bcaf7d69cb`).
+The published `releases/HostelWiFi-v1.1.0.apk` is signed with the maintainer's key (same certificate as v1.0.0, so updates install cleanly). A build made with a freshly generated key has a different signature, so uninstall the previously installed version before installing it. See `releases/SHA256SUMS` for the exact published checksums.
 
 ## Checks
 
