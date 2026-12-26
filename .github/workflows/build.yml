@@ -1,0 +1,25 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build signed APK from source
+        run: python3 build.py
+      - name: Run structural checks
+        run: python3 tests/test_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HostelWiFi-v1.0.0-apk
+          path: build/HostelWiFi-v1.0.0.apk
